@@ -7,6 +7,7 @@ module EscolheFotosDaGaleria
 
   def aplicar_fotos(registro)
     escolhas = params.fetch(registro.model_name.param_key, {})
+    .slice(:capa_foto_id, :imagem_ids, :remover_foto_ids)
     .permit(:capa_foto_id, imagem_ids: [], remover_foto_ids: [])
 
     registro.anexar_imagens(current_user.imagens.where(id: escolhas[:imagem_ids]), por: current_user)
