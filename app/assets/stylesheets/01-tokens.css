@@ -10,15 +10,24 @@
 
 :root {
     /* ---------- Cores da marca ---------- */
-    --cor-roxo: #4b1e5a;            /* principal: títulos, fundos de destaque */
-    --cor-laranja: #f47b20;         /* energia: faixas, ícones, botões grandes */
-    --cor-laranja-escuro: #a84500;  /* laranja para TEXTO e links (contraste) */
-    --cor-amarelo: #f8c21c;         /* destaques sobre o roxo */
-    --cor-creme: #f4e9cf;           /* fundo das páginas */
-    --cor-branco: #ffffff;
+    /*--cor-roxo: #4b1e5a;            /* principal: títulos, fundos de destaque */
+    /*--cor-laranja: #f47b20;         /* energia: faixas, ícones, botões grandes */
+    /*--cor-laranja-escuro: #a84500;  /* laranja para TEXTO e links (contraste) */
+    /*--cor-amarelo: #f8c21c;         /* destaques sobre o roxo */
+    /*--cor-creme: #f4e9cf;           /* fundo das páginas */
+    /*--cor-branco: #ffffff;
     --cor-roxo-claro: #f1e9f3;      /* fundo suave: o roxo da marca bem diluído */
 
-    /* ---------- Cores com função ---------- */
+    --cor-roxo: #244B37;            /* principal: títulos, fundos de destaque */
+    --cor-laranja: #E9A23B;         /* energia: faixas, ícones, botões grandes */
+    --cor-laranja-escuro:#047857 ;  /* laranja para TEXTO e links (contraste) */
+    --cor-amarelo: #CA8A04;         /* destaques sobre o roxo */
+    --cor-creme: #f4e9cf;           /* fundo das páginas */
+    --cor-branco: #D9E4D3;
+    --cor-roxo-claro: #f1e9f3;      /* fundo suave: o roxo da marca bem diluído */
+
+
+    /* ---------- Cores com função ----------*/
     --cor-fundo: var(--cor-creme);
     --cor-texto: var(--cor-roxo);
     --cor-link: var(--cor-laranja-escuro);
