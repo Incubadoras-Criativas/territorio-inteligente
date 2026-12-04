@@ -1,6 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
 import * as L from "leaflet"
-import { camadaDeFundo, pino } from "mapas"
+import { camadaDeFundo, controleTelaCheia, opcoesDoMapa, pino } from "mapas"
 
 // Mapa só de leitura, com uma lista de pontos: [{ lat, lng, titulo, tipo, url }].
 // O mapa fica no target "area" (ou no próprio elemento, se não houver target).
@@ -21,8 +21,9 @@ export default class extends Controller {
 
     // A roda do mouse e, no celular, o arrastar com um dedo começam desligados:
     // quem está rolando a página não fica preso no mapa
-    this.mapa = L.map(area, { scrollWheelZoom: false, dragging: !L.Browser.mobile })
+    this.mapa = L.map(area, opcoesDoMapa({ scrollWheelZoom: false, dragging: !L.Browser.mobile }))
     camadaDeFundo().addTo(this.mapa)
+    controleTelaCheia({ aoAbrir: () => this.liberar() }).addTo(this.mapa)
 
     this.marcadores = this.pontosValue.map((ponto) => this.marcador(ponto).addTo(this.mapa))
 
