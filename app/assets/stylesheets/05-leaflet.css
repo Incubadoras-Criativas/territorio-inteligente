@@ -670,3 +670,33 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	.leaflet-container {
 		isolation: isolate;
 	}
+
+	/* O botão de tela cheia, no canto do mapa, no estilo dos botões + e − do Leaflet */
+	.mapa-tela-cheia {
+		display: grid;
+		place-items: center;
+		width: 34px;
+		height: 34px;
+		padding: 0;
+		background: white;
+		color: #333;
+		cursor: pointer;
+	}
+
+	/* Tela cheia do navegador: sem moldura */
+	.leaflet-container:fullscreen {
+		border: 0;
+		border-radius: 0;
+	}
+
+	/* Onde não há tela cheia do navegador (iPhone), o mapa cobre a tela.
+	 *  O !important vence o "position: relative" que o próprio Leaflet põe no elemento. */
+	.leaflet-container.mapa-expandido {
+		position: fixed !important;
+		inset: 0;
+		z-index: 2000;
+		width: 100vw;
+		height: 100dvh;
+		border: 0;
+		border-radius: 0;
+	}

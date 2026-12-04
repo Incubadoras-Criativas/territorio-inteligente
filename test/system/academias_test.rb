@@ -25,4 +25,11 @@ class AcademiasTest < ApplicationSystemTestCase
     assert_selector ".mapa-formulario .pino"
     assert_not_empty find_field("Latitude").value
   end
+
+  test "o mapa da ficha tem o botão de tela cheia" do
+    visit academia_path(academias(:publicada))
+
+    assert_selector ".mapa-ficha.leaflet-container"
+    assert_selector "button[aria-label='Mostrar o mapa em tela cheia']"
+  end
 end

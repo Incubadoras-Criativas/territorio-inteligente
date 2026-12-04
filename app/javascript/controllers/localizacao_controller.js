@@ -1,6 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
 import * as L from "leaflet"
-import { camadaDeFundo, pino } from "mapas"
+import { camadaDeFundo, opcoesDoMapa, pino } from "mapas"
 
 // Mapa com pino arrastável, ligado aos campos de latitude e longitude.
 // O botão "Usar minha localização" pede as coordenadas ao GPS do celular.
@@ -14,7 +14,7 @@ export default class extends Controller {
   connect() {
     const ponto = this.pontoDosCampos()
 
-    this.mapa = L.map(this.mapaTarget).setView(ponto || this.centroValue, ponto ? 17 : 13)
+    this.mapa = L.map(this.mapaTarget, opcoesDoMapa()).setView(ponto || this.centroValue, ponto ? 17 : 13)
     camadaDeFundo().addTo(this.mapa)
 
     // Tocar no mapa marca o ponto (e move o pino, se já houver um)
