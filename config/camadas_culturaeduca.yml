@@ -1,0 +1,24 @@
+# Equipamentos públicos do CulturaEduca exibidos em volta de cada academia.
+#
+# Para cada camada:
+#   typename:   o nome da camada no Geoserver (tutorial 040, seção 6.1)
+#   rotulo:     como o tipo aparece no mapa
+#   campo_nome: o campo que traz o nome (tutorial 040, seção 6.4)
+#   campo_link: (opcional) um campo com link para mais informações
+#
+# Só camadas de equipamentos públicos, que começam com "culturaeduca:eq_".
+# Um teste garante essa regra.
+
+raio_km: 1
+validade_dias: 90
+maximo_por_camada: 50
+
+camadas:
+  - typename: culturaeduca:eq_bibliotecas_2023
+    rotulo: Biblioteca
+    campo_nome: nome
+
+  - typename: culturaeduca:eq_saude_2025_unidade_basica_view
+    rotulo: Unidade Básica de Saúde
+    campo_nome: no_fantasia
+    campo_link: url_cnes

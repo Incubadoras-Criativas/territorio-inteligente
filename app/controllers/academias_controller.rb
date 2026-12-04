@@ -1,8 +1,8 @@
 class AcademiasController < ApplicationController
   include EscolheFotosDaGaleria
 
-  before_action :authenticate_user!, except: [ :index, :show ]
-  before_action :carregar_academia, only: [ :show, :edit, :update ]
+  before_action :authenticate_user!, except: [ :index, :show, :entorno ]
+  before_action :carregar_academia, only: [ :show, :edit, :update, :entorno ]
   before_action :exigir_permissao_de_edicao, only: [ :edit, :update ]
 
   def index
@@ -44,6 +44,12 @@ class AcademiasController < ApplicationController
     else
       render :edit, status: :unprocessable_content
     end
+  end
+
+  # Os equipamentos públicos em volta, pedidos pelo mapa depois que a página abre
+  def entorno
+    pontos = Culturaeduca::Entorno.new(lat: @academia.latitude, lng: @academia.longitude).pontos
+    render json: pontos
   end
 
   private

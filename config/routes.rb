@@ -24,6 +24,7 @@ Rails.application.routes.draw do
   resources :equipamentos, only: [ :index, :show ], param: :slug
 
   resources :academias, only: [ :index, :show, :new, :create, :edit, :update ] do
+    get :entorno, on: :member
     resources :observacoes, only: [ :new, :create, :edit, :update ]
   end
 
