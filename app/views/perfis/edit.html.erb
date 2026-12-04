@@ -2,6 +2,10 @@
 
 <h1>Meu perfil</h1>
 
+<p class="nivel-de-acesso">
+  <strong>Nível de acesso:</strong> <%= @user.role.humanize %>
+</p>
+
 <%= form_with model: @user, url: perfil_path, method: :patch do |f| %>
   <%= f.aviso_erros %>
 
