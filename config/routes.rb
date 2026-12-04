@@ -30,8 +30,6 @@ Rails.application.routes.draw do
 
   get "privacidade", to: "paginas#privacidade"
 
-  resources :imagens, only: %i[index create destroy], path: "galeria"
-
   resources :imagens, only: %i[index show create destroy], path: "galeria"
 
   get "moderacao", to: "moderacao/painel#index", as: :moderacao
