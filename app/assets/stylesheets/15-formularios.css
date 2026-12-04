@@ -169,13 +169,14 @@ fieldset.campo {
   text-decoration: none;
 }
 
-/* O pino: uma gota laranja com borda roxa */
-.pino {
+.pino, .pino-entorno {
+  background: var(--cor-laranja);
   border: 3px solid var(--cor-roxo);
   border-radius: 50% 50% 50% 0;
-  background: var(--cor-laranja);
   transform: rotate(-45deg);
 }
+
+.pino-entorno {background: var(--cor-entorno);}
 
 .opcoes-escala {
   display: grid;

@@ -10,11 +10,13 @@ export default class extends Controller {
 
   static values = {
     pontos: Array,
+    entornoUrl: String,
     // Marco Zero do DF, para quando não há nenhum ponto
     centro: { type: Array, default: [ -15.7942, -47.8825 ] }
   }
 
   connect() {
+
     const area = this.hasAreaTarget ? this.areaTarget : this.element
 
     // A roda do mouse e, no celular, o arrastar com um dedo começam desligados:
@@ -22,15 +24,20 @@ export default class extends Controller {
     this.mapa = L.map(area, { scrollWheelZoom: false, dragging: !L.Browser.mobile })
     camadaDeFundo().addTo(this.mapa)
 
-    const marcadores = this.pontosValue.map((ponto) => this.marcador(ponto).addTo(this.mapa))
-    this.enquadrar(marcadores)
+    this.marcadores = this.pontosValue.map((ponto) => this.marcador(ponto).addTo(this.mapa))
+
+    this.enquadrar(this.marcadores)
 
     // Tocou ou clicou no mapa: a pessoa quer mexer nele
     this.mapa.once("click", () => this.liberar())
+
+    // Os equipamentos do entorno chegam depois: a página não espera por eles
+    if (this.hasEntornoUrlValue) this.carregarEntorno()
   }
 
   disconnect() {
     this.mapa?.remove()
+    this.mapa = null
   }
 
   // Botão "Perto de mim": a localização só é pedida quando a pessoa toca
@@ -50,13 +57,49 @@ export default class extends Controller {
 
   // --- daqui para baixo, só uso interno ---
 
-  marcador({ lat, lng, titulo, tipo, url }) {
+  marcador({ lat, lng, titulo, tipo, url, rotulo }) {
     // O nome é digitado por qualquer pessoa: entra como texto, e nunca é interpretado como HTML
-    const balao = document.createElement(url ? "a" : "span")
-    balao.textContent = titulo
-    if (url) balao.href = url
+    const balao = document.createElement("div")
+    const nome = document.createElement(url ? "a" : "span")
+    nome.textContent = titulo
 
-      return L.marker([ lat, lng ], { icon: pino(tipo), title: titulo, keyboard: true }).bindPopup(balao)
+    if (url) {
+      nome.href = url
+      if (new URL(url, location.href).origin !== location.origin) {
+        nome.target = "_blank"
+        nome.rel = "noopener"
+      }
+    }
+    balao.append(nome)
+
+    if (rotulo) {
+      const tipoDoPonto = document.createElement("small")
+      tipoDoPonto.textContent = rotulo
+      balao.append(document.createElement("br"), tipoDoPonto)
+    }
+
+    return L.marker([ lat, lng ], {
+      icon: pino(tipo),
+      title: titulo,
+      keyboard: true,
+      zIndexOffset: tipo === "academia" ? 1000 : 0
+    }).bindPopup(balao)
+  }
+
+  async carregarEntorno() {
+    try {
+      const resposta = await fetch(this.entornoUrlValue, { headers: { Accept: "application/json" } })
+      if (!resposta.ok || !this.mapa) return
+
+        const pontos = await resposta.json()
+        if (!this.mapa) return // a pessoa saiu da página enquanto esperava
+
+          const novos = pontos.map((ponto) => this.marcador(ponto).addTo(this.mapa))
+          // Reenquadra para mostrar tudo, a menos que a pessoa já esteja mexendo no mapa
+          if (!this.liberado) this.enquadrar([ ...this.marcadores, ...novos ])
+    } catch {
+      // Sem o entorno, o mapa continua mostrando a academia
+    }
   }
 
   // Nenhum ponto: o Marco Zero. Um ponto: aproxima nele. Vários: mostra todos de uma vez.
@@ -84,6 +127,7 @@ export default class extends Controller {
   }
 
   liberar() {
+    this.liberado = true
     this.mapa.dragging.enable()
     this.mapa.scrollWheelZoom.enable()
   }

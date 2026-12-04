@@ -1,4 +1,5 @@
 require "test_helper"
+require "minitest/mock"
 
 class AcademiasControllerTest < ActionDispatch::IntegrationTest
   def dados_validos(extra = {})
@@ -107,5 +108,17 @@ class AcademiasControllerTest < ActionDispatch::IntegrationTest
       assert_equal academia.titulo, pontos.first["titulo"]
       assert_kind_of Float, pontos.first["lat"]
     end
+  end
+
+  test "o entorno responde em JSON, sem exigir login" do
+    pontos = [ { lat: -15.81, lng: -48.12, titulo: "UBS 2", rotulo: "Unidade Básica de Saúde", tipo: "entorno" } ]
+    duble = Struct.new(:pontos).new(pontos)
+
+    Culturaeduca::Entorno.stub(:new, duble) do
+      get entorno_academia_path(academias(:publicada), format: :json)
+    end
+
+    assert_response :success
+    assert_equal "UBS 2", response.parsed_body.first["titulo"]
   end
 end
