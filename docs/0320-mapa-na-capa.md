@@ -449,7 +449,7 @@ No servidor, depois do deploy, o `bundle install` instala as versões novas, e o
 - O teste de controller prova o que o servidor envia; o de sistema, o que a pessoa vê.
 - Um alerta de segurança numa gem se resolve com um roteiro curto: atualizar só ela, conferir e enviar.
 
-**Próximo capítulo:** em breve.
+**Próximo capítulo:** [0330 — Os equipamentos do entorno](0330-equipamentos-do-entorno.md)
 
 ---
 
