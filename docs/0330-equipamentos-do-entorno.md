@@ -703,7 +703,7 @@ No servidor, depois do deploy, confira que as miniaturas continuam sendo geradas
 - Um teste não depende de servidores que não são nossos: um dublê ocupa o lugar deles.
 - Uma mudança no primeiro número da versão de uma gem pede atenção: algo pode ter mudado de jeito incompatível.
 
-**Próximo capítulo:** em breve.
+**Próximo capítulo:** [0340 — O mapa em tela cheia](0340-mapa-tela-cheia.md)
 
 ---
 
