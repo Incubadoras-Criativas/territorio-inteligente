@@ -1,6 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
 import * as L from "leaflet"
-import { camadaDeFundo, controleTelaCheia, opcoesDoMapa, pino } from "mapas"
+import { camadaDeFundo, controleLegenda, controleTelaCheia, opcoesDoMapa, pino } from "mapas"
 
 // Mapa só de leitura, com uma lista de pontos: [{ lat, lng, titulo, tipo, url }].
 // O mapa fica no target "area" (ou no próprio elemento, se não houver target).
@@ -51,14 +51,14 @@ export default class extends Controller {
     this.avisar("Procurando a sua localização…")
     navigator.geolocation.getCurrentPosition(
       (posicao) => this.mostrarOndeEstou(posicao),
-                                             () => this.avisar("Não foi possível usar a sua localização."),
-                                             { enableHighAccuracy: true, timeout: 20000, maximumAge: 60000 }
+      () => this.avisar("Não foi possível usar a sua localização."),
+      { enableHighAccuracy: true, timeout: 20000, maximumAge: 60000 }
     )
   }
 
   // --- daqui para baixo, só uso interno ---
 
-  marcador({ lat, lng, titulo, tipo, url, rotulo }) {
+    marcador({ lat, lng, titulo, tipo, url, rotulo, cor, distancia_m }) {
     // O nome é digitado por qualquer pessoa: entra como texto, e nunca é interpretado como HTML
     const balao = document.createElement("div")
     const nome = document.createElement(url ? "a" : "span")
@@ -75,16 +75,21 @@ export default class extends Controller {
 
     if (rotulo) {
       const tipoDoPonto = document.createElement("small")
-      tipoDoPonto.textContent = rotulo
+      tipoDoPonto.textContent = distancia_m == null ? rotulo : `${rotulo} · a ${this.distancia(distancia_m)}`
       balao.append(document.createElement("br"), tipoDoPonto)
     }
 
-    return L.marker([ lat, lng ], {
+    const marcador = L.marker([ lat, lng ], {
       icon: pino(tipo),
       title: titulo,
       keyboard: true,
       zIndexOffset: tipo === "academia" ? 1000 : 0
     }).bindPopup(balao)
+
+    // A cor de cada área vem do servidor, já conferida, e vira uma variável CSS do pino
+    if (cor) marcador.on("add", () => marcador.getElement()?.style.setProperty("--cor-pino", cor))
+
+    return marcador
   }
 
   async carregarEntorno() {
@@ -92,14 +97,26 @@ export default class extends Controller {
       const resposta = await fetch(this.entornoUrlValue, { headers: { Accept: "application/json" } })
       if (!resposta.ok || !this.mapa) return
 
-        const pontos = await resposta.json()
-        if (!this.mapa) return // a pessoa saiu da página enquanto esperava
+      const pontos = await resposta.json()
+      if (!this.mapa) return // a pessoa saiu da página enquanto esperava
 
-          const novos = pontos.map((ponto) => this.marcador(ponto).addTo(this.mapa))
-          // Reenquadra para mostrar tudo, a menos que a pessoa já esteja mexendo no mapa
-          if (!this.liberado) this.enquadrar([ ...this.marcadores, ...novos ])
+      const novos = pontos.map((ponto) => this.marcador(ponto).addTo(this.mapa))
+
+      // Uma linha na legenda para cada área que apareceu, mais a academia
+      const areas = new Map()
+      pontos.forEach(({ area, cor }) => { if (area && !areas.has(area)) areas.set(area, cor) })
+      if (areas.size > 0) {
+        controleLegenda([
+        { nome: "Academia", classe: "pino-academia" },
+        ...[ ...areas ].map(([ nome, cor ]) => ({ nome, classe: "pino-entorno", cor }))
+        ]).addTo(this.mapa)
+      }
+
+      // Reenquadra para mostrar tudo, a menos que a pessoa já esteja mexendo no mapa
+      if (!this.liberado) this.enquadrar([ ...this.marcadores, ...novos ])
     } catch {
       // Sem o entorno, o mapa continua mostrando a academia
+      console.error("[entorno]", erro)
     }
   }
 
@@ -135,5 +152,11 @@ export default class extends Controller {
 
   avisar(texto) {
     if (this.hasStatusTarget) this.statusTarget.textContent = texto
+  }
+
+  // 350 → "350 m"; 1240 → "1,2 km"
+  distancia(metros) {
+    if (metros < 1000) return `${Math.round(metros / 10) * 10} m`
+      return `${(metros / 1000).toFixed(1).replace(".", ",")} km`
   }
 }

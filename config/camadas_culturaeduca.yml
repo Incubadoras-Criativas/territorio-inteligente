@@ -17,8 +17,44 @@ camadas:
   - typename: culturaeduca:eq_bibliotecas_2023
     rotulo: Biblioteca
     campo_nome: nome
+    area: Cultura
+    cor: "#7a4b1e"
 
-  - typename: culturaeduca:eq_saude_2025_unidade_basica_view
-    rotulo: Unidade Básica de Saúde
+  - typename: culturaeduca:eq_saude_2025
+    rotulo: Unidade de Saúde
     campo_nome: no_fantasia
     campo_link: url_cnes
+    area: Saúde
+    cor: "#a51d2d"
+
+  - typename: culturaeduca:eq_centros_pop_2023
+    rotulo: Centro POP
+    campo_nome: q01
+    area: Assistência Social
+    cor: "#2e7d32"
+
+  - typename: culturaeduca:eq_cras_2023
+    rotulo: CRAS
+    campo_nome: q01
+    area: Assistência Social
+    cor: "#2e7d32"
+
+  - typename: culturaeduca:eq_creas_2023
+    rotulo: CREAS
+    campo_nome: q0_1
+    area: Assistência Social
+    cor: "#2e7d32"
+
+  - typename: culturaeduca:eq_educacao_basica_2025
+    rotulo: Educação Básica
+    campo_nome: no_entidade
+    area: Educação
+    cor: "#1a5fb4"
+
+  - typename: culturaeduca:eq_ies_2023
+    rotulo: Instituição de Ensino Superior
+    campo_nome: no_ies
+    area: Educação
+    cor: "#1a5fb4"
+
+
