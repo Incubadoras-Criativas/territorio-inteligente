@@ -4,6 +4,9 @@ import * as L from "leaflet"
 
 // O mundo uma vez só: sem repetir os continentes para os lados, e sem arrastar para fora dele
 const LIMITES_DO_MUNDO = [ [ -85, -180 ], [ 85, 180 ] ]
+// O tamanho de cada tipo de pino: a academia é o assunto da página, e é a maior
+const TAMANHOS = { academia: 28, entorno: 20 }
+
 
 export function opcoesDoMapa(extras = {}) {
   return {
@@ -26,11 +29,12 @@ export function camadaDeFundo() {
 // Pino feito em CSS: dispensa as imagens do Leaflet.
 // O tipo vira uma classe (pino-academia, pino-entorno...), e cada tipo tem a sua cor.
 export function pino(tipo = "academia") {
+  const tamanho = TAMANHOS[tipo] || TAMANHOS.academia
   return L.divIcon({
     className: `pino pino-${tipo}`,
-    iconSize: [ 28, 28 ],
-    iconAnchor: [ 14, 28 ],
-    popupAnchor: [ 0, -28 ]
+    iconSize: [ tamanho, tamanho ],
+    iconAnchor: [ tamanho / 2, tamanho ],
+    popupAnchor: [ 0, -tamanho ]
   })
 }
 
@@ -97,6 +101,29 @@ export function controleTelaCheia({ aoAbrir = () => {} } = {}) {
       this.botao.setAttribute("aria-label", expandido ? "Sair da tela cheia" : "Mostrar o mapa em tela cheia")
       this.mapa.invalidateSize()
       if (expandido) aoAbrir()
+    }
+  })
+
+  return new Controle()
+}
+
+// Legenda: um item por tipo de pino, com a sua cor
+export function controleLegenda(itens) {
+  const Controle = L.Control.extend({
+    options: { position: "bottomleft" },
+
+    onAdd() {
+      const lista = L.DomUtil.create("ul", "mapa-legenda")
+      L.DomEvent.disableClickPropagation(lista)
+
+      itens.forEach(({ nome, classe, cor }) => {
+        const item = L.DomUtil.create("li", "", lista)
+        const amostra = L.DomUtil.create("span", `mapa-legenda-cor ${classe}`, item)
+        if (cor) amostra.style.setProperty("--cor-pino", cor)
+          item.append(nome) // como texto, nunca como HTML
+      })
+
+      return lista
     }
   })
 

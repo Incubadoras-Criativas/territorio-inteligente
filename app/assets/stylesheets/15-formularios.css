@@ -201,3 +201,8 @@ trix-editor {
   min-height: 8rem;
   background: var(--cor-branco);
 }
+
+.pino-entorno {
+  background: var(--cor-pino, var(--cor-entorno));
+  border-width: 2px;
+}
