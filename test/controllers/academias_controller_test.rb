@@ -121,4 +121,14 @@ class AcademiasControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_equal "UBS 2", response.parsed_body.first["titulo"]
   end
+
+  test "a ficha da academia ao ar livre leva à rotina dela" do
+    dados = YAML.safe_load_file(Rotinas::ARQUIVO).merge("publicado" => true)
+
+    Rotinas.stub(:carregar, Rotinas.new(dados)) do
+      get academia_path(academias(:publicada))
+    end
+
+    assert_select ".treinar-aqui a[href=?]", rotina_path("academia-ao-ar-livre")
+  end
 end

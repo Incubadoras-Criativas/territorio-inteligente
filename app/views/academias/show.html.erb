@@ -61,6 +61,20 @@
   <p>Nenhum equipamento registrado ainda.</p>
 <% end %>
 
+<% if @modulos.any? %>
+  <section class="treinar-aqui">
+    <h2>Treinar aqui</h2>
+    <ul role="list">
+      <% @modulos.each do |modulo| %>
+        <li>
+          <%= link_to modulo.titulo, rotina_path(modulo) %>
+          <small>· <%= modulo.publico %></small>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>
+
 <h2>Observações</h2>
 
 <% if user_signed_in? %>

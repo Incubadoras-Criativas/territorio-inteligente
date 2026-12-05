@@ -6,6 +6,10 @@ class EquipamentosController < ApplicationController
   def show
     @equipamento = equipamentos_permitidos.includes(fotos: { imagem: { arquivo_attachment: :blob } })
     .find_by!(slug: params[:slug])
+
+    rotinas = Rotinas.carregar
+    @rotinas = rotinas if rotinas.visivel_para?(current_user)
+    @exercicios = @rotinas ? @rotinas.do_equipamento(@equipamento.slug) : []
   end
 
   private

@@ -15,6 +15,8 @@ class AcademiasController < ApplicationController
     @observacoes = @academia.observacoes.permitidas_para(current_user).recentes
       .with_rich_text_relato
       .includes(:autor, fotos: { imagem: { arquivo_attachment: :blob } })
+    rotinas = Rotinas.carregar
+    @modulos = rotinas.visivel_para?(current_user) ? rotinas.das_categorias(@academia.categorias.map(&:slug)) : []
   end
 
   def new

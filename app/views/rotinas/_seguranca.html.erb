@@ -1,0 +1,8 @@
+<aside class="aviso-seguranca" role="note" aria-label="Segurança">
+  <p><strong><%= rotinas.quando_parar %></strong></p>
+  <p><%= rotinas.aviso %></p>
+  <details>
+    <summary>Todas as orientações de segurança</summary>
+    <ul><% rotinas.seguranca.each do |item| %><li><%= item %></li><% end %></ul>
+  </details>
+</aside>
