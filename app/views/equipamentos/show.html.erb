@@ -32,6 +32,16 @@
       <% end %>
     </ul>
   <% end %>
+
+  <% if @exercicios.any? %>
+    <section>
+      <h2>Como treinar neste aparelho</h2>
+      <p class="dica"><%= @rotinas.autoria %></p>
+      <%= render "rotinas/seguranca", rotinas: @rotinas %>
+      <%= render partial: "rotinas/exercicio", collection: @exercicios %>
+      <p><%= link_to "Ver a rotina completa", rotina_path("academia-ao-ar-livre") %></p>
+    </section>
+  <% end %>
 </article>
 
 <p><%= link_to "Todos os equipamentos", equipamentos_path %></p>

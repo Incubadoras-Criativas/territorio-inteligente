@@ -51,6 +51,8 @@ Rails.application.routes.draw do
     end
   end
 
+  resources :rotinas, only: [ :index, :show ], param: :slug
+
   if Rails.env.development?
     mount LetterOpenerWeb::Engine, at: "/letter_opener"
   end

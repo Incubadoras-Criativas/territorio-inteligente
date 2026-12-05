@@ -1,0 +1,14 @@
+<% content_for :title, "Rotinas de exercícios" %>
+
+<h1>Rotinas de exercícios</h1>
+<p class="dica"><%= @rotinas.autoria %></p>
+
+<ul class="lista-rotinas" role="list">
+  <% @rotinas.modulos.each do |modulo| %>
+    <li>
+      <h2><%= link_to modulo.titulo, rotina_path(modulo) %></h2>
+      <p class="dica"><%= modulo.publico %></p>
+      <p><%= modulo.apresentacao %></p>
+    </li>
+  <% end %>
+</ul>

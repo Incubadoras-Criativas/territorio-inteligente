@@ -1,0 +1,57 @@
+/* A caixa de segurança: sempre à vista */
+.aviso-seguranca {
+  padding: var(--espaco-1);
+  border-left: 4px solid var(--cor-roxo);
+  background: rgb(255 255 255 / 0.6);
+  border-radius: var(--raio);
+}
+
+/* Cada exercício abre no toque */
+.exercicio {
+  border-bottom: 1px solid rgb(0 0 0 / 0.1);
+  padding: 0.5rem 0;
+}
+
+.exercicio summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.exercicio-miniatura {
+  flex: none;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.exercicio-foto {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  height: auto;
+  margin: 0.75rem 0;
+  border-radius: var(--raio);
+}
+
+.exercicio-ficha dt {
+  font-weight: bold;
+  margin-top: 0.5rem;
+}
+
+.exercicio-ficha dd {
+  margin: 0;
+}
+
+.tabela-sessao {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabela-sessao th,
+.tabela-sessao td {
+  padding: 0.4rem;
+  border-bottom: 1px solid rgb(0 0 0 / 0.1);
+  text-align: left;
+  vertical-align: top;
+}

@@ -1,0 +1,22 @@
+<% equipamentos = local_assigns.fetch(:equipamentos, {}) %>
+<details class="exercicio" id="<%= exercicio.slug %>">
+  <summary>
+    <%= image_tag exercicio.foto, alt: "", loading: "lazy", width: 72, height: 48, class: "exercicio-miniatura" %>
+    <span>
+      <strong><%= exercicio.nome %></strong><br>
+      <small><%= exercicio.series %> · descanso de <%= exercicio.descanso %></small>
+    </span>
+  </summary>
+
+  <%= image_tag exercicio.foto, alt: "Ilustração: #{exercicio.nome}", loading: "lazy", class: "exercicio-foto" %>
+
+  <dl class="exercicio-ficha">
+    <dt>Como fazer</dt><dd><%= exercicio.execucao %></dd>
+    <dt>Cuidados</dt><dd><%= exercicio.cuidados %></dd>
+    <dt>Para facilitar ou progredir</dt><dd><%= exercicio.adaptacao %></dd>
+  </dl>
+
+  <% if (equipamento = equipamentos[exercicio.equipamento]) %>
+    <p><%= link_to "Guia do aparelho: #{equipamento.nome}", equipamento %></p>
+  <% end %>
+</details>

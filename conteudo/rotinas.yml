@@ -1,0 +1,485 @@
+# Rotinas de exercícios das academias ao ar livre e das estações de calistenia.
+#
+# Conteúdo: "Atividade física em espaços públicos", de Andrei Ribeiro,
+# personal trainer, CREF 021297-G/DF. Licença CC BY-SA 4.0.
+# Adaptação: "PEC" (nome usado no DF) foi trocado por "academia ao ar livre".
+#
+# Cada exercício de aparelho tem o campo "equipamento", com o slug do
+# Equipamento: é ele que liga a ficha à guia do aparelho.
+
+autoria: 'Fichas técnicas: Andrei Ribeiro, personal trainer, CREF 021297-G/DF'
+aviso: A aplicação deve ser conduzida por profissional de Educação Física habilitado. As fichas não substituem
+  avaliação individual nem prescrição clínica.
+observacao: Os tempos são referências iniciais e podem variar conforme o grupo, o clima, a disponibilidade
+  do espaço e a resposta ao esforço. A sessão deve permitir conversa durante atividades leves/moderadas,
+  sem competição entre participantes.
+criterios:
+- A seleção deve respeitar a condição física, a experiência e a qualidade técnica de cada participante.
+- As séries e repetições indicadas são pontos de partida; interromper a série quando a técnica se deteriorar.
+- Descansos podem ser ampliados sempre que houver fadiga ou necessidade de reorganizar a postura.
+- A progressão deve ocorrer de forma gradual, alterando apenas uma variável por vez.
+seguranca:
+- Antes da participação, realizar entrevista breve sobre experiência, limitações funcionais, quedas recentes,
+  dores, medicamentos que possam afetar equilíbrio/esforço e orientações de saúde já recebidas. Quando
+  houver condição clínica instável, sintomas recentes ou dúvida relevante, solicitar avaliação do profissional
+  de saúde responsável antes da prática.
+- Inspecionar o piso, as barras, paralelas, bancos e equipamentos da academia ao ar livre; não utilizar
+  estruturas soltas, molhadas, danificadas ou com risco de queda.
+- 'Pessoas idosas: priorizar apoio firme, base estável, amplitude confortável, ritmo controlado e pausas
+  suficientes. Evitar desafios de equilíbrio sem apoio.'
+- Nos aparelhos das academias ao ar livre, seguir a placa orientativa e utilizar somente as funções identificadas.
+  Os modelos variam entre localidades; nem toda academia ao ar livre possui todos os equipamentos listados.
+  Não improvisar movimentos em estações multifuncionais e não utilizar aparelhos danificados, instáveis
+  ou sem condições de uso.
+- 'Jovens: progredir gradualmente, assegurar domínio técnico e evitar tentativas máximas, balanços ou
+  movimentos avançados sem preparação adequada. O agachamento com salto e a paralela exigem avaliação
+  de aptidão e domínio técnico.'
+- Interromper imediatamente a atividade diante de dor no peito, tontura, desmaio, falta de ar incomum,
+  palpitações acompanhadas de mal-estar, dor aguda ou perda súbita de equilíbrio. Acionar atendimento
+  apropriado diante de sinais de urgência.
+- Hidratação, proteção solar, roupas e calçados adequados e atenção à temperatura ambiente devem fazer
+  parte das orientações de cada encontro.
+progressao:
+- 'Semanas 1–2: aprender os movimentos, trabalhar com menor volume e foco na técnica.'
+- 'Semanas 3–4: aumentar gradualmente 1–2 repetições por série ou 5–10 segundos nos exercícios por tempo,
+  se a execução permanecer confortável.'
+- 'Semanas seguintes: considerar uma série adicional ou uma variação ligeiramente mais desafiadora, sem
+  aumentar simultaneamente todas as variáveis.'
+- 'Pessoas idosas: priorizar consistência, confiança, controle postural e qualidade do movimento; não
+  utilizar progressões que reduzam a segurança do apoio.'
+modulos:
+- slug: calistenia
+  categoria: estacao-de-calistenia
+  titulo: Calistenia
+  publico: Jovens iniciantes e intermediários
+  apresentacao: 'O módulo reúne 20 exercícios básicos de calistenia e peso corporal, com movimentos de
+    empurrar, puxar, agachar, estabilizar e trabalhar o core. Frequência inicial sugerida: 2 a 3 sessões
+    semanais, com recuperação adequada entre sessões. Selecionar de 6 a 8 exercícios por treino; não é
+    necessário executar os 20 movimentos em uma única sessão.'
+  sessao:
+  - etapa: Aquecimento
+    tempo: 5–10 min
+    descricao: Mobilidade dinâmica e preparação de punhos, ombros, quadris e tornozelos.
+  - etapa: Parte principal
+    tempo: 20–35 min
+    descricao: Selecionar 6 a 8 exercícios, alternando empurrar, puxar, agachar, estabilizar e deslocar.
+  - etapa: Condicionamento
+    tempo: 5–10 min
+    descricao: Circuito leve/moderado ou intervalos curtos, conforme nível.
+  - etapa: Volta à calma
+    tempo: 3–5 min
+    descricao: Redução gradual do ritmo e alongamentos confortáveis.
+  semana: 'Exemplo: segunda-feira (empurrar, puxar e core); quarta-feira (membros inferiores e mobilidade);
+    sexta-feira (circuito geral com técnica). Ajustar a distribuição à rotina e à recuperação dos participantes.'
+  exercicios:
+  - slug: flexao-de-bracos-no-solo
+    nome: Flexão de braços no solo
+    series: 3 × 6–12
+    descanso: 60–90 s
+    execucao: Em posição de prancha alta, mãos um pouco além da largura dos ombros. Flexione os cotovelos,
+      aproxime o peito do solo e empurre para retornar.
+    cuidados: Manter cabeça, tronco e quadril alinhados; evitar deixar a lombar ceder.
+    adaptacao: 'Facilitar: apoiar os joelhos ou elevar as mãos em uma barra firme.'
+    foto: exercicios/flexao-de-bracos-no-solo.jpg
+  - slug: flexao-inclinada-na-barra
+    nome: Flexão inclinada na barra
+    series: 3 × 8–12
+    descanso: 60–90 s
+    execucao: Apoie as mãos em uma barra firme na altura adequada. Mantenha o corpo alinhado, flexione
+      os cotovelos e aproxime o peito da barra; empurre para voltar.
+    cuidados: Conferir a estabilidade da barra e manter o corpo alinhado durante todo o movimento.
+    adaptacao: Quanto mais alta a barra, mais fácil; reduzir a altura gradualmente.
+    foto: exercicios/flexao-inclinada-na-barra.jpg
+  - slug: flexao-fechada-triceps
+    nome: Flexão fechada (tríceps)
+    series: 2–3 × 6–10
+    descanso: 60–90 s
+    execucao: Na posição de prancha, aproxime as mãos um pouco mais que a largura dos ombros. Flexione
+      os cotovelos próximos ao tronco e empurre para retornar.
+    cuidados: Não aproximar excessivamente as mãos nem forçar os punhos; manter cotovelos controlados.
+    adaptacao: Executar com joelhos apoiados ou mãos elevadas.
+    foto: exercicios/flexao-fechada-triceps.jpg
+  - slug: paralela-mergulho
+    nome: Paralela (mergulho)
+    series: 2–3 × 5–8
+    descanso: 90–120 s
+    execucao: Apoie as mãos nas barras paralelas, sustente o corpo e flexione os cotovelos em amplitude
+      confortável; empurre para retornar.
+    cuidados: Exercício exige força e controle dos ombros. Evitar descida profunda e balanço; usar somente
+      barras firmes.
+    adaptacao: 'Iniciante: apoio parcial dos pés ou assistência; realizar apenas com domínio técnico.'
+    foto: exercicios/paralela-mergulho.jpg
+  - slug: barra-fixa-pull-up
+    nome: Barra fixa (pull-up)
+    series: 3 × 3–8
+    descanso: 90–120 s
+    execucao: Segure a barra com as palmas voltadas para frente. Puxe o corpo até aproximar o queixo da
+      barra e desça de forma controlada.
+    cuidados: Evitar impulso, balanço e descida descontrolada; verificar a firmeza da barra.
+    adaptacao: 'Iniciante: usar elástico ou apoio dos pés para assistência.'
+    foto: exercicios/barra-fixa-pull-up.jpg
+  - slug: barra-fixa-assistida
+    nome: Barra fixa assistida
+    series: 2–3 × 4–8
+    descanso: 90–120 s
+    execucao: Segure a barra e utilize elástico de assistência ou apoio seguro dos pés. Puxe o corpo em
+      direção à barra e retorne lentamente.
+    cuidados: A assistência deve estar bem posicionada; evitar saltar para alcançar a barra.
+    adaptacao: Reduzir a assistência gradualmente conforme a força aumenta.
+    foto: exercicios/barra-fixa-assistida.jpg
+  - slug: chin-up-pegada-supinada
+    nome: Chin-up (pegada supinada)
+    series: 2–3 × 3–8
+    descanso: 90–120 s
+    execucao: Segure a barra com as palmas voltadas para o rosto. Flexione os cotovelos e puxe o corpo;
+      retorne devagar.
+    cuidados: Manter punhos alinhados e evitar balanço; respeitar a amplitude confortável dos ombros.
+    adaptacao: Usar elástico ou apoio dos pés para facilitar.
+    foto: exercicios/chin-up-pegada-supinada.jpg
+  - slug: remada-australiana
+    nome: Remada australiana
+    series: 3 × 6–12
+    descanso: 60–90 s
+    execucao: Segure uma barra baixa, mantenha o corpo alinhado sob ela e puxe o peito em direção à barra.
+      Desça lentamente.
+    cuidados: A barra deve estar firme; evitar deixar o quadril cair ou projetar a cabeça.
+    adaptacao: 'Mais fácil: manter o corpo mais vertical; mais difícil: aproximar o corpo da horizontal.'
+    foto: exercicios/remada-australiana.jpg
+  - slug: agachamento-livre
+    nome: Agachamento livre
+    series: 3 × 10–15
+    descanso: 60 s
+    execucao: Pés na largura dos ombros. Leve o quadril para trás, flexione joelhos e quadris e retorne
+      empurrando o chão.
+    cuidados: Joelhos acompanham a direção dos pés; manter calcanhares apoiados e tronco estável.
+    adaptacao: Reduzir a amplitude ou usar banco como referência.
+    foto: exercicios/agachamento-livre.jpg
+  - slug: agachamento-com-salto
+    nome: Agachamento com salto
+    series: 2–3 × 5–8
+    descanso: 90 s
+    execucao: Faça um agachamento e, ao subir, realize um salto baixo. Aterrisse suavemente, flexionando
+      joelhos e quadris para amortecer.
+    cuidados: Somente para participantes com boa técnica e preparo. Evitar em caso de dor, instabilidade
+      ou piso escorregadio.
+    adaptacao: 'Regressão: agachamento rápido sem salto.'
+    foto: exercicios/agachamento-com-salto.jpg
+  - slug: afundo-avanco
+    nome: Afundo (avanço)
+    series: 3 × 8–10 por perna
+    descanso: 60–90 s
+    execucao: Dê um passo à frente, flexione os dois joelhos e retorne à posição inicial. Alterne as pernas.
+    cuidados: Manter tronco estável e joelho da frente alinhado ao pé; controlar o equilíbrio.
+    adaptacao: Reduzir amplitude ou utilizar apoio firme.
+    foto: exercicios/afundo-avanco.jpg
+  - slug: agachamento-bulgaro
+    nome: Agachamento búlgaro
+    series: 2–3 × 6–10 por perna
+    descanso: 60–90 s
+    execucao: Apoie o peito do pé de trás em banco baixo e estável. Flexione o joelho da frente e retorne,
+      mantendo o tronco controlado.
+    cuidados: Usar apoio estável e altura baixa; não deixar o joelho da frente colapsar para dentro.
+    adaptacao: 'Iniciante: afundo comum com os dois pés no chão.'
+    foto: exercicios/agachamento-bulgaro.jpg
+  - slug: elevacao-de-panturrilha
+    nome: Elevação de panturrilha
+    series: 3 × 12–20
+    descanso: 45–60 s
+    execucao: Em pé, eleve os calcanhares, faça uma breve pausa e desça lentamente.
+    cuidados: Evitar quicar; manter apoio próximo se necessário.
+    adaptacao: Executar com apoio das mãos ou unilateralmente apenas se houver equilíbrio.
+    foto: exercicios/elevacao-de-panturrilha.jpg
+  - slug: ponte-de-gluteos
+    nome: Ponte de glúteos
+    series: 3 × 12–15
+    descanso: 60 s
+    execucao: Deitado de costas, joelhos flexionados e pés no chão. Eleve o quadril contraindo os glúteos
+      e retorne devagar.
+    cuidados: Não hiperestender a lombar; manter movimento controlado.
+    adaptacao: Reduzir amplitude ou realizar pausa curta no alto.
+    foto: exercicios/ponte-de-gluteos.jpg
+  - slug: prancha-frontal-isometrica
+    nome: Prancha frontal (isométrica)
+    series: 3 × 20–40 s
+    descanso: 45–60 s
+    execucao: Apoie antebraços e pontas dos pés. Mantenha cabeça, tronco e quadril alinhados durante o
+      tempo proposto.
+    cuidados: Não prender a respiração nem deixar a lombar ceder.
+    adaptacao: Apoiar os joelhos ou fazer prancha inclinada.
+    foto: exercicios/prancha-frontal-isometrica.jpg
+  - slug: prancha-lateral-isometrica
+    nome: Prancha lateral (isométrica)
+    series: 2 × 15–30 s por lado
+    descanso: 45–60 s
+    execucao: Apoie um antebraço e a lateral dos pés. Eleve o quadril e mantenha o corpo alinhado; troque
+      o lado.
+    cuidados: Evitar rotação do tronco e desconforto no ombro.
+    adaptacao: 'Iniciante: apoiar os joelhos e reduzir o tempo.'
+    foto: exercicios/prancha-lateral-isometrica.jpg
+  - slug: mountain-climber-escalada
+    nome: Mountain climber (escalada)
+    series: 2–3 × 20–30 s
+    descanso: 45–60 s
+    execucao: Em posição de prancha alta, leve um joelho de cada vez em direção ao peito, alternando em
+      ritmo controlado.
+    cuidados: Evitar balançar excessivamente o quadril; manter mãos apoiadas em superfície firme.
+    adaptacao: Fazer lentamente ou com as mãos apoiadas em banco alto.
+    foto: exercicios/mountain-climber-escalada.jpg
+  - slug: polichinelo-jumping-jack
+    nome: Polichinelo (jumping jack)
+    series: 2–3 × 20–30 s
+    descanso: 45–60 s
+    execucao: Salte afastando as pernas enquanto eleva os braços; retorne à posição inicial e repita.
+    cuidados: Pousar suavemente e manter ritmo compatível com o condicionamento.
+    adaptacao: 'Baixo impacto: afastar uma perna de cada vez, sem salto.'
+    foto: exercicios/polichinelo-jumping-jack.jpg
+  - slug: abdominal-remador
+    nome: Abdominal remador
+    series: 2–3 × 8–12
+    descanso: 45–60 s
+    execucao: Sentado no solo, incline o tronco para trás e estenda as pernas; depois aproxime joelhos
+      e tronco de forma controlada.
+    cuidados: Evitar puxar o pescoço ou arredondar excessivamente a lombar; manter movimento sem impulso.
+    adaptacao: 'Facilitar: manter os pés apoiados e realizar amplitude menor.'
+    foto: exercicios/abdominal-remador.jpg
+  - slug: abdominal-tradicional
+    nome: Abdominal tradicional
+    series: 2–3 × 10–15
+    descanso: 45–60 s
+    execucao: Deitado de costas, joelhos flexionados e pés no chão. Eleve cabeça e ombros em direção aos
+      joelhos e retorne devagar.
+    cuidados: Não puxar a cabeça com as mãos; evitar tracionar o pescoço.
+    adaptacao: Reduzir a amplitude e manter mãos cruzadas sobre o peito.
+    foto: exercicios/abdominal-tradicional.jpg
+- slug: academia-ao-ar-livre
+  categoria: academia-ao-ar-livre
+  titulo: Exercícios na academia ao ar livre
+  publico: Pessoas idosas e iniciantes
+  apresentacao: 'Frequência inicial sugerida: 2 a 3 sessões semanais, em dias não consecutivos quando
+    possível. Este módulo apresenta 20 exercícios com fotografias realistas: aparelhos de condicionamento
+    aeróbico, fortalecimento, mobilidade e alongamento encontrados em academias ao ar livre, além de movimentos
+    funcionais com peso corporal e apoio. A disponibilidade e o desenho dos equipamentos variam entre
+    localidades; utilizar somente aparelhos existentes, identificados e em boas condições. Selecionar
+    de 6 a 8 exercícios por sessão, conforme avaliação, segurança e tolerância individual.'
+  sessao:
+  - etapa: Aquecimento
+    tempo: 5–10 min
+    descricao: Caminhada ou marcha leve, mobilidade articular e familiarização com os aparelhos.
+  - etapa: Parte principal
+    tempo: 20–35 min
+    descricao: Selecionar 6 a 8 exercícios de força, mobilidade e equilíbrio com apoio, com pausas planejadas.
+  - etapa: Condicionamento
+    tempo: 5–10 min
+    descricao: Blocos curtos e toleráveis nos simuladores ou caminhada leve.
+  - etapa: Volta à calma
+    tempo: 3–5 min
+    descricao: Respiração tranquila, mobilidade leve e alongamentos sem dor.
+  semana: 'Exemplo: terça e quinta-feira, com sessões de corpo inteiro, alternando simuladores aeróbicos,
+    fortalecimento de membros inferiores e superiores, mobilidade e alongamento. Uma terceira sessão leve
+    pode priorizar caminhada, mobilidade e coordenação, conforme tolerância e orientação profissional.'
+  exercicios:
+  - slug: simulador-de-caminhada
+    nome: Simulador de Caminhada
+    equipamento: simulador-de-caminhada
+    series: 2–3 × 2–3 min
+    descanso: 60 s
+    execucao: Posicione os pés nas plataformas e segure as manoplas. Faça movimentos alternados de marcha,
+      para frente e para trás, em ritmo contínuo e confortável.
+    cuidados: Manter tronco ereto, passos controlados e apoio seguro. Conferir se o equipamento está firme
+      e sem travamentos.
+    adaptacao: Começar com 1 minuto e ampliar gradualmente conforme tolerância.
+    foto: exercicios/simulador-de-caminhada.jpg
+  - slug: simulador-de-cavalgada
+    nome: Simulador de Cavalgada
+    equipamento: simulador-de-cavalgada
+    series: 2 × 8–12 movimentos
+    descanso: 60 s
+    execucao: Sente-se com as costas apoiadas, segure as manoplas e realize o movimento coordenado de
+      puxar e empurrar, acompanhando o mecanismo do aparelho.
+    cuidados: Evitar trancos e amplitude excessiva; manter respiração contínua e pés bem posicionados.
+    adaptacao: Executar com amplitude curta e ritmo lento.
+    foto: exercicios/simulador-de-cavalgada.jpg
+  - slug: esqui
+    nome: Esqui (Simulador de Esqui)
+    equipamento: esqui
+    series: 2 × 1–2 min
+    descanso: 60 s
+    execucao: Segure os apoios e deslize alternadamente as pernas, coordenando o movimento dos braços
+      conforme o modelo do equipamento.
+    cuidados: Manter o olhar à frente e os joelhos levemente flexionados; interromper se houver instabilidade.
+    adaptacao: Começar com períodos curtos e reduzir a amplitude se necessário.
+    foto: exercicios/esqui.jpg
+  - slug: eliptico
+    nome: Elíptico (Transport)
+    series: 2 × 1–3 min
+    descanso: 60–90 s
+    execucao: Suba com cuidado, segure as manoplas e realize movimentos contínuos e alternados de braços
+      e pernas, mantendo ritmo confortável.
+    cuidados: Conferir estabilidade dos pedais e apoios. Não acelerar nem forçar a amplitude; utilizar
+      somente se o acesso for seguro.
+    adaptacao: Começar com 1 minuto e aumentar conforme a capacidade individual.
+    foto: exercicios/eliptico.jpg
+  - slug: simulador-de-remo
+    nome: Simulador de Remo (Remada)
+    equipamento: remada-sentada
+    series: 2 × 8–12 movimentos
+    descanso: 60 s
+    execucao: Sentado e com os pés apoiados, segure as manoplas e puxe em direção ao tronco; retorne lentamente,
+      acompanhando o movimento do equipamento.
+    cuidados: Manter coluna neutra, ombros relaxados e movimento sem trancos. Ajustar os pés antes de
+      iniciar.
+    adaptacao: Usar amplitude curta e ritmo controlado.
+    foto: exercicios/simulador-de-remo.jpg
+  - slug: pressao-de-pernas
+    nome: Pressão de Pernas (Leg Press)
+    equipamento: leg-press
+    series: 2 × 8–12
+    descanso: 60–90 s
+    execucao: Sentado e com as costas apoiadas, posicione os pés na plataforma e empurre suavemente; retorne
+      devagar, sem deixar os joelhos colapsarem para dentro.
+    cuidados: Não travar os joelhos nem usar amplitude excessiva. Verificar se o equipamento está firme
+      e se a plataforma desliza corretamente.
+    adaptacao: Iniciar com amplitude pequena e sem forçar; interromper se houver dor.
+    foto: exercicios/pressao-de-pernas.jpg
+  - slug: aducao-e-abducao-de-pernas
+    nome: Adução e Abdução de Pernas
+    series: 2 × 8–12
+    descanso: 60 s
+    execucao: Sentado, posicione as pernas nos apoios acolchoados. Afaste e aproxime as pernas de forma
+      lenta, conforme o movimento permitido pelo aparelho.
+    cuidados: Manter quadril apoiado e tronco estável; não forçar a abertura nem fechar as pernas bruscamente.
+    adaptacao: Realizar movimento curto, sem carga adicional, se o modelo permitir ajuste.
+    foto: exercicios/aducao-e-abducao-de-pernas.jpg
+  - slug: surf
+    nome: Surf (Simulador de Surf)
+    equipamento: surf
+    series: 2 × 30–45 s
+    descanso: 60 s
+    execucao: Com os pés apoiados na plataforma e as mãos firmes nos apoios, transfira o quadril suavemente
+      de um lado para o outro.
+    cuidados: Manter apoio das mãos e deslocamento pequeno. Não realizar sem supervisão se houver histórico
+      de quedas ou instabilidade importante.
+    adaptacao: Começar com movimentos mínimos; interromper se houver tontura ou insegurança.
+    foto: exercicios/surf.jpg
+  - slug: puxador
+    nome: Puxador (Puxada Alta / Costas)
+    equipamento: puxador-alto
+    series: 2 × 8–12
+    descanso: 60 s
+    execucao: Sente-se ou posicione-se conforme o aparelho. Segure as manoplas acima da cabeça e puxe
+      em direção à parte superior do peito; retorne devagar.
+    cuidados: Evitar puxar atrás da nuca, encolher os ombros ou inclinar excessivamente o tronco. Usar
+      somente a estação identificada para puxada alta.
+    adaptacao: Reduzir a amplitude e manter movimento lento.
+    foto: exercicios/puxador.jpg
+  - slug: peitoral
+    nome: Peitoral (Supino Sentado)
+    series: 2 × 8–12
+    descanso: 60 s
+    execucao: Sente-se com as costas apoiadas, segure as manoplas na altura do peito e empurre para frente;
+      retorne lentamente à posição inicial.
+    cuidados: Não travar os cotovelos; manter punhos alinhados e evitar dor no ombro.
+    adaptacao: Usar amplitude confortável e sem impulso.
+    foto: exercicios/peitoral.jpg
+  - slug: multiexercitador
+    nome: Multiexercitador (Estação Multifuncional)
+    equipamento: multiexercitador
+    series: 1–2 × 8–10 por estação
+    descanso: 60–90 s
+    execucao: Utilize somente as estações identificadas no equipamento, que podem permitir movimentos
+      como extensão de pernas, supino, puxada ou flexão de braços. Faça um movimento por vez, conforme
+      a placa orientativa.
+    cuidados: Os modelos variam. Conferir a função de cada estação e os pontos de apoio antes do uso;
+      não improvisar posições nem alternar estações em movimento.
+    adaptacao: Selecionar apenas uma ou duas funções compatíveis com a capacidade da pessoa e com o modelo
+      disponível.
+    foto: exercicios/multiexercitador.jpg
+  - slug: barras-paralelas
+    nome: Barras Paralelas (Apoio e Equilíbrio)
+    series: 2 × 15–30 s ou 5–8 passos
+    descanso: 60 s
+    execucao: Segure as barras com as duas mãos para apoiar a postura. Pode realizar transferência de
+      peso, pequenos passos ou sustentação leve dos braços, conforme segurança.
+    cuidados: Não suspender o peso corporal nem realizar mergulhos. Usar as barras como apoio, com os
+      pés no chão e supervisão próxima.
+    adaptacao: Manter os dois pés firmes e apenas transferir o peso de um lado para o outro.
+    foto: exercicios/barras-paralelas.jpg
+  - slug: rotacao-vertical
+    nome: Rotação Vertical (Volante)
+    equipamento: rotacao-vertical
+    series: 2 × 8–10 em cada sentido
+    descanso: 45–60 s
+    execucao: Segure o volante giratório e faça círculos suaves, primeiro em um sentido e depois no outro.
+    cuidados: Movimentos lentos, sem forçar ombros, cotovelos ou punhos. Manter postura estável e amplitude
+      sem dor.
+    adaptacao: Diminuir o tamanho dos círculos e trabalhar um braço por vez, se necessário.
+    foto: exercicios/rotacao-vertical.jpg
+  - slug: rotacao-diagonal
+    nome: Rotação Diagonal (Volante)
+    equipamento: rotacao-diagonal
+    series: 2 × 8–10 em cada sentido
+    descanso: 45–60 s
+    execucao: Segure as manoplas ou volantes dispostos na diagonal e realize movimentos circulares ou
+      alternados, conforme o desenho do equipamento.
+    cuidados: Evitar movimentos rápidos e amplitude dolorosa; manter os pés estáveis.
+    adaptacao: Reduzir a amplitude e executar devagar.
+    foto: exercicios/rotacao-diagonal.jpg
+  - slug: alongador
+    nome: Alongador (3 Alturas)
+    equipamento: alongador
+    series: 2 × 15–20 s por posição
+    descanso: 30–45 s
+    execucao: Utilize as barras em diferentes alturas para alongar braços, peitoral, costas e parte posterior
+      das pernas. Escolha uma altura confortável e incline o corpo suavemente, sem trancos.
+    cuidados: Não forçar amplitude nem realizar movimentos balísticos. Manter os pés firmes e evitar arredondar
+      excessivamente a coluna.
+    adaptacao: Usar a barra mais alta ou reduzir a inclinação para diminuir a intensidade.
+    foto: exercicios/alongador.jpg
+  - slug: twister
+    nome: Twister (Rotação de Tronco)
+    series: 2 × 8–10 por lado
+    descanso: 45–60 s
+    execucao: Suba na plataforma com apoio próximo e gire o quadril lentamente para um lado e para o outro,
+      mantendo o tronco controlado.
+    cuidados: Usar amplitude pequena e apoio estável. Evitar giros bruscos; não utilizar se houver tontura
+      ou dificuldade importante de equilíbrio.
+    adaptacao: Fazer movimentos curtos, com supervisão e apoio das mãos quando disponível.
+    foto: exercicios/twister.jpg
+  - slug: sentar-e-levantar-da-cadeira
+    nome: Sentar e Levantar da Cadeira
+    series: 2–3 × 6–10
+    descanso: 60–90 s
+    execucao: Sente-se em cadeira ou banco firme, com os pés apoiados. Incline levemente o tronco, levante
+      e sente devagar, controlando a descida.
+    cuidados: Utilizar assento estável e altura adequada; manter joelhos alinhados aos pés. Deixar apoio
+      ao alcance.
+    adaptacao: Usar as mãos para auxiliar ou elevar a altura do assento.
+    foto: exercicios/sentar-e-levantar-da-cadeira.jpg
+  - slug: elevacao-de-joelhos
+    nome: Elevação de Joelhos
+    series: 2 × 8–10 por perna
+    descanso: 45–60 s
+    execucao: Em pé, segurando as barras, eleve um joelho de cada vez até uma altura confortável e retorne
+      devagar, alternando as pernas.
+    cuidados: Manter tronco ereto, não inclinar para trás e manter apoio firme das mãos.
+    adaptacao: Elevar pouco o joelho ou realizar marcha sentada.
+    foto: exercicios/elevacao-de-joelhos.jpg
+  - slug: flexao-de-bracos-na-barra
+    nome: Flexão de Braços na Barra (Apoio)
+    series: 2 × 8–12
+    descanso: 60 s
+    execucao: Apoie as mãos em uma barra firme na altura do peito. Flexione os cotovelos, aproximando
+      o corpo da barra, e empurre para retornar.
+    cuidados: Conferir a estabilidade da barra; manter cabeça, tronco e quadril alinhados e não forçar
+      os ombros.
+    adaptacao: Aproximar os pés da barra para facilitar e reduzir a inclinação do corpo.
+    foto: exercicios/flexao-de-bracos-na-barra.jpg
+  - slug: alongamento-geral
+    nome: Alongamento Geral
+    series: 2 × 15–20 s por posição
+    descanso: 30–45 s
+    execucao: Realize alongamentos suaves para braços, peitoral, costas e pernas, utilizando uma barra
+      ou apoio firme quando necessário. Respire tranquilamente e troque de posição sem pressa.
+    cuidados: Não realizar balanços, não forçar amplitude e não alongar até sentir dor. Manter apoio estável.
+    adaptacao: Reduzir o tempo e a amplitude; escolher somente posições confortáveis.
+    foto: exercicios/alongamento-geral.jpg
