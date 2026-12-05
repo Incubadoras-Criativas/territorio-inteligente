@@ -415,7 +415,7 @@ bin/brakeman --no-pager
 - O `!important` é a ferramenta certa quando é preciso vencer um estilo escrito direto no elemento, e o comentário explica o porquê.
 - Cada assunto no seu commit: o que precisa ser desfeito sai sozinho.
 
-**Próximo capítulo:** em breve.
+**Próximo capítulo:** [0350 — O entorno mais perto e mais claro](0350-entorno-por-perto.md)
 
 ---
 
