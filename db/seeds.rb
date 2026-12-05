@@ -51,3 +51,4 @@ end
 end
 
 Categoria.find_or_create_by!(nome: "Academia ao ar livre")
+Categoria.find_or_create_by!(nome: "Estação de calistenia")
