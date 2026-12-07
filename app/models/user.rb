@@ -21,6 +21,9 @@ class User < ApplicationRecord
   has_many :academias, foreign_key: :autor_id, inverse_of: :autor, dependent: :nullify
   has_many :observacoes, foreign_key: :autor_id, inverse_of: :autor, dependent: :nullify
   has_many :imagens, dependent: :destroy
+  has_many :fotos, foreign_key: :autor_id, inverse_of: :autor, dependent: :destroy
+  has_many :fotos_moderadas, class_name: "Foto", foreign_key: :moderador_id,
+           inverse_of: :moderador, dependent: :nullify
 
   attribute :aceite_privacidade, :boolean
 

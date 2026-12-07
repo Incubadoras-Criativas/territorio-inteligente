@@ -1,5 +1,8 @@
 Rails.application.routes.draw do
-  devise_for :users, controllers: { omniauth_callbacks: "users/omniauth_callbacks" }
+  devise_for :users, controllers: {
+    omniauth_callbacks: "users/omniauth_callbacks",
+    registrations: "users/registrations"
+  }
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
@@ -19,6 +22,7 @@ Rails.application.routes.draw do
   namespace :admin do
     resources :users, only: [ :index, :edit, :update ]
     resources :equipamentos, only: [ :index, :new, :create, :edit, :update ], param: :slug
+    resources :users, only: [ :index, :edit, :update, :destroy ]
   end
 
   resources :equipamentos, only: [ :index, :show ], param: :slug

@@ -1,6 +1,6 @@
 module Admin
   class UsersController < BaseController
-    before_action :set_user, only: [ :edit, :update ]
+    before_action :set_user, only: [ :edit, :update, :destroy ]
 
     def index
       usuarios = User.order(:nome)
@@ -23,6 +23,15 @@ module Admin
         redirect_to admin_users_path, notice: "Nível de acesso de #{@user.nome} atualizado."
       else
         render :edit, status: :unprocessable_entity
+      end
+    end
+
+    def destroy
+      if @user == current_user
+        redirect_to admin_users_path, alert: "Você não pode excluir a sua própria conta."
+      else
+        @user.destroy
+        redirect_to admin_users_path, notice: "Conta de #{@user.nome} excluída."
       end
     end
 

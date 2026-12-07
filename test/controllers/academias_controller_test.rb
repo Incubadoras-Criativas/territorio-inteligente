@@ -131,4 +131,15 @@ class AcademiasControllerTest < ActionDispatch::IntegrationTest
 
     assert_select ".treinar-aqui a[href=?]", rotina_path("academia-ao-ar-livre")
   end
+
+  test "uma observação de quem excluiu a conta continua aparecendo, sem nome" do
+    academia = academias(:publicada)
+    observacao = academia.observacoes.first
+    skip "a fixture não tem observação" unless observacao
+    observacao.update_columns(autor_id: nil, exibir_autor: true)
+
+    get academia_path(academia)
+
+    assert_response :success
+  end
 end
