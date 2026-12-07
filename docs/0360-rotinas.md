@@ -711,7 +711,7 @@ bin/brakeman --no-pager
 - O HTML já resolve muita coisa sem JavaScript: `<details>`, `<dl>`, `loading="lazy"`.
 - Um teste que confere o arquivo de verdade protege o conteúdo tanto quanto o código.
 
-**Próximo capítulo:** em breve.
+**Próximo capítulo:** [0370 — Excluir a conta](0370-excluir-conta.md)
 
 ---
 
