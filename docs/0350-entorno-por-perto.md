@@ -585,7 +585,7 @@ bin/brakeman --no-pager
 - O que vai para o navegador passa por uma conferência, mesmo vindo de um arquivo nosso.
 - Um teste protege o arquivo; outro, o código. Os dois juntos protegem o sistema.
 
-**Próximo capítulo:** em breve.
+**Próximo capítulo:** [0360 — As rotinas de exercícios](0360-rotinas.md)
 
 ---
 
