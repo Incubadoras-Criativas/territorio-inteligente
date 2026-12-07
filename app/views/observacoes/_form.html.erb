@@ -28,11 +28,13 @@
 
   <%= render "fotos/seletor", f: f %>
 
-  <fieldset class="campo">
-    <legend>Mostrar o seu identificador nesta observação?</legend>
-    <label><%= f.radio_button :exibir_autor, false %> Não, mostrar só a data</label>
-    <label><%= f.radio_button :exibir_autor, true %> Sim, mostrar "<%= (observacao.autor || current_user).login %>"</label>
-  </fieldset>
+  <% if observacao.new_record? || observacao.autor %>
+    <fieldset class="campo">
+      <legend>Mostrar o seu identificador nesta observação?</legend>
+      <label><%= f.radio_button :exibir_autor, false %> Não, mostrar só a data</label>
+      <label><%= f.radio_button :exibir_autor, true %> Sim, mostrar "<%= (observacao.autor || current_user).login %>"</label>
+    </fieldset>
+  <% end %>
 
   <% if current_user.pode_moderar? %>
     <div class="campo">

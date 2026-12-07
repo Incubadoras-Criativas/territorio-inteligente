@@ -45,3 +45,19 @@
 <% end %>
 
 <p><%= link_to "Trocar e-mail ou senha", edit_user_registration_path %></p>
+
+<% unless current_user.admin? %>
+  <section class="excluir-conta">
+    <h2>Excluir minha conta</h2>
+    <p>Ao excluir a conta, apagamos o seu nome, o seu e-mail e a sua galeria de imagens, inclusive as fotos
+       que você anexou a academias e observações. As academias e observações que você registrou continuam
+       no site, sem o seu nome. <strong>Não é possível desfazer.</strong></p>
+
+    <%= form_with url: user_registration_path, method: :delete,
+                  data: { turbo_confirm: "Tem certeza? A exclusão não pode ser desfeita." } do |f| %>
+      <%= f.label :confirmacao, "Para confirmar, digite EXCLUIR" %>
+      <%= f.text_field :confirmacao, autocomplete: "off" %>
+      <%= f.submit "Excluir minha conta", class: "botao-perigo" %>
+    <% end %>
+  </section>
+<% end %>

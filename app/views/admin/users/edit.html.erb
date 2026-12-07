@@ -20,4 +20,9 @@
   <%= f.submit "Salvar" %>
 <% end %>
 
+<% unless @user == current_user %>
+  <%= button_to "Excluir esta conta", admin_user_path(@user), method: :delete, class: "botao-perigo",
+      form: { data: { turbo_confirm: "Excluir a conta de #{@user.nome}? Não é possível desfazer." } } %>
+<% end %>
+
 <p><%= link_to "Voltar", admin_users_path %></p>

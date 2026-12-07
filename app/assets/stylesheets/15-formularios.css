@@ -206,3 +206,8 @@ trix-editor {
   background: var(--cor-pino, var(--cor-entorno));
   border-width: 2px;
 }
+
+.botao-perigo {
+  background: #a51d2d;
+  color: white;
+}

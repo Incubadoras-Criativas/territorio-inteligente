@@ -57,4 +57,19 @@ class UserTest < ActiveSupport::TestCase
 
     assert_not_nil user.privacidade_aceita_em
   end
+
+  test "ao excluir a conta, a galeria vai embora e as contribuições ficam sem autor" do
+    ana = users(:ana)
+    academia = academias(:rascunho_da_ana)
+    ana.imagens.create!(
+      arquivo: { io: file_fixture("foto.jpg").open, filename: "foto.jpg", content_type: "image/jpeg" },
+      termo_fotos: true
+    )
+
+    assert_difference -> { Imagem.count }, -1 do
+      ana.destroy
+    end
+
+    assert_nil academia.reload.autor_id
+  end
 end
