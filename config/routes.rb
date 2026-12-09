@@ -33,6 +33,8 @@ Rails.application.routes.draw do
   end
 
   get "privacidade", to: "paginas#privacidade"
+  get "termos", to: "paginas#termos"
+  get "quem-somos", to: "paginas#quem_somos", as: :quem_somos
 
   resources :imagens, only: %i[index show create destroy], path: "galeria"
 

@@ -30,7 +30,9 @@
   <div class="campo">
     <%= f.check_box :aceite_privacidade, required: true %>
     <%= f.label :aceite_privacidade do %>
-      Li e concordo com a <%= link_to "política de privacidade", privacidade_path, target: "_blank" %>
+      Tenho 13 anos ou mais, e li e concordo com os
+      <%= link_to "termos de uso", termos_path, target: "_blank" %> e a
+      <%= link_to "política de privacidade", privacidade_path, target: "_blank" %>
     <% end %>
     <%= f.erro_de :aceite_privacidade %>
   </div>
