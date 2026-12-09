@@ -465,7 +465,7 @@ Use uma **conta de teste**, nunca uma conta de verdade:
 - Quando uma coluna passa a poder ser vazia, todas as telas que a usam precisam ser visitadas.
 - Um `GET` nunca apaga nada.
 
-**Próximo capítulo:** em breve.
+**Próximo capítulo:** [0380 — Quem somos, termos de uso e privacidade](0380-paginas-institucionais.md)
 
 ---
 
