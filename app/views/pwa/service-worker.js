@@ -1,26 +1,23 @@
-// Add a service worker for processing Web Push notifications:
-//
-// self.addEventListener("push", async (event) => {
-//   const { title, options } = await event.data.json()
-//   event.waitUntil(self.registration.showNotification(title, options))
-// })
-//
-// self.addEventListener("notificationclick", function(event) {
-//   event.notification.close()
-//   event.waitUntil(
-//     clients.matchAll({ type: "window" }).then((clientList) => {
-//       for (let i = 0; i < clientList.length; i++) {
-//         let client = clientList[i]
-//         let clientPath = (new URL(client.url)).pathname
-//
-//         if (clientPath == event.notification.data.path && "focus" in client) {
-//           return client.focus()
-//         }
-//       }
-//
-//       if (clients.openWindow) {
-//         return clients.openWindow(event.notification.data.path)
-//       }
-//     })
-//   )
-// })
+// O "porteiro" do app: fica entre as páginas e a internet.
+// Aqui ele só faz uma coisa: sem conexão, mostra a página de aviso.
+const CACHE = "territorio-v1"
+const SEM_CONEXAO = "/offline.html"
+
+self.addEventListener("install", (evento) => {
+  evento.waitUntil(caches.open(CACHE).then((cache) => cache.add(SEM_CONEXAO)))
+  self.skipWaiting()
+})
+
+self.addEventListener("activate", (evento) => {
+  // Apaga as versões antigas do cache
+  evento.waitUntil(
+    caches.keys().then((nomes) => Promise.all(nomes.filter((n) => n !== CACHE).map((n) => caches.delete(n))))
+  )
+  self.clients.claim()
+})
+
+self.addEventListener("fetch", (evento) => {
+  // Só as páginas; imagens, CSS e pedidos de dados passam direto
+  if (evento.request.mode !== "navigate") return
+    evento.respondWith(fetch(evento.request).catch(() => caches.match(SEM_CONEXAO)))
+})
