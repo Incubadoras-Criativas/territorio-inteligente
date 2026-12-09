@@ -6,7 +6,7 @@
 #
 # Cada exercício de aparelho tem o campo "equipamento", com o slug do
 # Equipamento: é ele que liga a ficha à guia do aparelho.
-
+public: true
 autoria: 'Fichas técnicas: Andrei Ribeiro, personal trainer, CREF 021297-G/DF'
 aviso: A aplicação deve ser conduzida por profissional de Educação Física habilitado. As fichas não substituem
   avaliação individual nem prescrição clínica.
