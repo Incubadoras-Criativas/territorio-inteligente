@@ -390,7 +390,7 @@ Ele pegaria, por exemplo, a imagem da régua esquecida fora do repositório.
 - O Rails dispensa o código quando não há nada a fazer além de mostrar a página.
 - Textos legais também têm versões, e o Git guarda todas.
 
-**Próximo capítulo:** em breve.
+**Próximo capítulo:** [0390 — O app no celular: PWA](0390-pwa.md)
 
 ---
 
