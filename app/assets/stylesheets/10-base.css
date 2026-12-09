@@ -162,3 +162,9 @@ input[type="submit"]:hover {
     line-height: 1.6;
 }
 
+.regua-de-logos {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 1.5rem 0;
+}

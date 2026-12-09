@@ -4,7 +4,9 @@
     <%= image_tag "google-g.svg", alt: "", width: 20, height: 20 %>
     <span>Continuar com o Google</span>
   <% end %>
-  <p class="dica">Ao continuar com o Google, você concorda com a <%= link_to "política de privacidade", privacidade_path, target: "_blank" %>.</p>
+    <p class="dica">Ao continuar com o Google, você declara ter 13 anos ou mais e concorda com os
+    <%= link_to "termos de uso", termos_path, target: "_blank" %> e a
+    <%= link_to "política de privacidade", privacidade_path, target: "_blank" %>.</p>
 
   <p class="divisor">ou</p>
 <% end %>

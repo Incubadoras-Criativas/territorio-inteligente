@@ -1,0 +1,44 @@
+<% content_for :title, "Quem somos" %>
+
+<article class="texto-longo">
+  <h1>Quem somos</h1>
+
+  <p>O <strong>Território Inteligente</strong> é um mapa colaborativo das academias ao ar livre e das estações de calistenia. Nele, quem conhece o bairro registra onde ficam esses espaços, quais aparelhos eles têm e em que condições estão, com fotos e relatos das visitas. Quem quer se exercitar encontra o lugar mais perto, aprende a usar cada aparelho e descobre o que mais existe em volta: unidades de saúde, escolas, bibliotecas, centros de assistência social.</p>
+
+  <h2>Feito por jovens do Guará e da Ceilândia</h2>
+  <p>O Território Inteligente nasceu no <strong>Incubadoras Criativas – Hackeando pela Saúde</strong>, um projeto de formação em tecnologia, cultura e saúde para jovens do Distrito Federal. Em 2026, as turmas da <strong>Casa da Cultura do Guará</strong> e da <strong>Casa Akotirene</strong>, na Ceilândia, estudaram Linux, dados, programação e a crítica às tecnologias, foram a campo pesquisar as academias ao ar livre. De um hackathon do projeto saiu o desafio que deu origem a este site.</p>
+  <p>Depois, construíram o site juntos. As turmas fizeram a pesquisa de campo e o cadastro das academias, escreveram as guias dos aparelhos, criaram os avatares, inspiraram a paleta de cores, escolheram os equipamentos públicos do entorno e discutiram cada decisão do sistema, da privacidade ao mapa. Tudo o que foi feito está registrado num livro aberto, capítulo por capítulo, para que outras turmas possam aprender e refazer.</p>
+
+  <h2>Software livre, conhecimento aberto</h2>
+  <ul>
+    <li>O <strong>código</strong> do site é software livre, sob a licença GNU AGPL-3.0, e está no <a href="https://github.com/Incubadoras-Criativas/territorio-inteligente">GitHub</a>, junto com o livro da construção.</li>
+    <li>Os <strong>conteúdos</strong> (academias, observações, fotos, guias e rotinas) são publicados sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>: qualquer pessoa pode usar e adaptar, dando o crédito.</li>
+  </ul>
+  <p>Assim, o Território Inteligente pode ser levado para outros bairros e outras cidades.</p>
+
+  <h2>Quem faz parte</h2>
+
+  <h3>Realização</h3>
+  <p><strong>Instituto Candeeiro</strong>: cultura, educação e direitos humanos.</p>
+
+  <h3>Parceria</h3>
+  <ul>
+    <li><strong>Casa Akotirene</strong>, na Ceilândia.</li>
+    <li><strong>Administração Regional do Guará</strong>, pela Gerência de Cultura, na Casa da Cultura do Guará.</li>
+    <li><strong>Instituto Lidas</strong>, pela plataforma <a href="https://culturaeduca.cc">CulturaEduca</a>, de onde vêm os equipamentos públicos do entorno de cada academia.</li>
+  </ul>
+
+  <h3>Apoio</h3>
+  <p><strong>Fiocruz</strong>, <strong>SUS</strong>, <strong>Ministério da Saúde</strong> e <strong>Governo do Brasil</strong>.</p>
+
+  <h3>Colaboração</h3>
+  <p>As rotinas de exercícios são de <strong>Andrei Ribeiro</strong>, personal trainer (CREF 021297-G/DF).</p>
+
+  <%= image_tag "regua-2026.png",
+        alt: "Parceria: Casa Akotirene e Administração Regional do Guará, Gerência de Cultura. Realização: Instituto Candeeiro. Apoio: Fiocruz, SUS, Ministério da Saúde e Governo do Brasil.",
+        class: "regua-de-logos", loading: "lazy" %>
+
+  <h2>Fale com a gente</h2>
+  <p>Dúvidas, sugestões, pedidos sobre os seus dados ou denúncias de conteúdo: <a href="mailto:contato@candeeiro.org.br">contato@candeeiro.org.br</a>.</p>
+  <p>Veja também os <%= link_to "Termos de uso", termos_path %> e a <%= link_to "Política de privacidade", privacidade_path %>.</p>
+</article>
