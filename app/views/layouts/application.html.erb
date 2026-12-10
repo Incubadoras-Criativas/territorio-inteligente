@@ -26,7 +26,10 @@
 
   <body>
     <header class="topo">
-      <%= link_to "Território Inteligente", root_path, class: "marca" %>
+      <%= link_to root_path, class: "marca" do %>
+        <%= image_tag "logo-simbolo.png", alt: "", width: 40, height: 40, class: "marca-simbolo" %>
+        <span>Território Inteligente</span>
+      <% end %>
     </header>
 
     <main data-controller="validacao"
@@ -35,6 +38,7 @@
       <p class="alert" role="alert"><%= alert %></p>
 
       <%= yield %>
+      <%= render "layouts/apoio" %>
     </main>
 
     <nav class="barra-abas" aria-label="Navegação principal">
@@ -134,6 +138,7 @@
         <% if user_signed_in? %>
           <%= button_to "Sair", destroy_user_session_path, method: :delete %>
         <% end %>
+        <%= render "layouts/apoio" %>
       </nav>
     </div>
 
