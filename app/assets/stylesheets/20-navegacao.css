@@ -1,8 +1,75 @@
 /* 20-navegacao.css — Cabeçalho, barra de abas e menu completo */
 
 .topo {
+  display: flex;
+  align-items: center;
   background: var(--cor-roxo);
-  padding: var(--espaco-2);
+  padding: 0.4em var(--espaco-2); /* em cima e embaixo; dos lados */
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.marca-simbolo {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.apoio {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(0 0 0 / 0.1);
+}
+
+.apoio-projeto {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.apoio-projeto img {
+  flex: none;
+  border-radius: 8px;
+}
+
+
+
+.regua-grupos {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: center;
+  margin-top: 1rem;
+}
+
+.regua-grupos img {
+  width: 100%;
+  max-height: 7rem;
+  height: auto;
+  object-fit: contain;
+}
+
+/* A marca do Governo Federal: nunca menor que 200 px de largura (manual da SECOM) */
+.regua-grupos img.regua-governo {
+  width: 220px;
+  max-height: none;
+}
+
+@media (min-width: 48rem) {
+  .regua-grupos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .regua-grupos img {
+    width: auto;
+    max-width: 22rem;
+  }
 }
 
 .marca {
