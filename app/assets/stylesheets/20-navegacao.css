@@ -239,3 +239,43 @@ body {
   background: var(--cor-laranja);
   box-shadow: 0 0 0 2px var(--cor-roxo);
 }
+
+/* O ícone de instalação, à direita do cabeçalho */
+.topo {
+  justify-content: space-between;
+}
+
+.botao-instalar {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--cor-amarelo);
+  cursor: pointer;
+}
+
+.botao-instalar:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+
+/* O item "Instalar o app" do menu, com cara de link, como os vizinhos */
+.link-instalar,
+.link-instalar:hover {
+  padding: var(--espaco-1) 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--cor-link); /* a mesma cor dos links do menu */
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Sem esta regra, o display: grid do botão venceria o atributo hidden */
+[hidden] {
+  display: none !important;
+}

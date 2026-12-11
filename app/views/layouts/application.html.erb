@@ -30,6 +30,14 @@
         <%= image_tag "logo-simbolo.png", alt: "", width: 40, height: 40, class: "marca-simbolo" %>
         <span>Território Inteligente</span>
       <% end %>
+
+      <div data-controller="instalar">
+        <button type="button" class="botao-instalar" hidden
+            data-instalar-target="botao" data-action="instalar#instalar"
+            aria-label="Instalar o app" title="Instalar o app">
+          <%= icone("download") %>
+        </button>
+      </div>
     </header>
 
     <main data-controller="validacao"
@@ -128,7 +136,13 @@
         <% end %>
 
         <h2 class="menu-secao">Sobre</h2>
-        <ul role="list" class="menu-sobre">
+        <ul role="list" class="menu-sobre" data-controller="instalar">
+          <li data-instalar-target="botao" hidden>
+            <button type="button" class="link-instalar" data-action="instalar#instalar">Instalar o app</button>
+          </li>
+          <li class="dica" data-instalar-target="iphone" hidden>
+            Para instalar no iPhone: no Safari, toque em Compartilhar e depois em "Adicionar à Tela de Início".
+          </li>
           <li><%= link_to "Quem somos", quem_somos_path %></li>
           <li><%= link_to "Termos de uso", termos_path %></li>
           <li><%= link_to "Política de privacidade", privacidade_path %></li>
