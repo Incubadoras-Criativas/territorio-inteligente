@@ -438,7 +438,7 @@ O `git merge main` junta à branch o `main` **da sua máquina**. Por isso, o `gi
 - Dividir a régua preservou o que importa: a ordem, os papéis e as marcas intactas.
 - "A mais recente" muda sem avisar; uma versão fixa muda quando alguém decide.
 
-**Próximo capítulo:** em breve.
+**Próximo capítulo:** [0410 — O botão de instalação](0410-botao-de-instalacao.md)
 
 ---
 
